@@ -1,0 +1,141 @@
+{
+  "name": "@mapngin/maphero-live-tracking",
+  "version": "1.0.0",
+  "description": "MapHero Live Tracking for React Native: reports a user's location to MapHero in the foreground and background, with an offline queue",
+  "author": "Mapngin",
+  "license": "MIT",
+  "homepage": "https://github.com/idealprojects/maphero-live-tracking-react-native#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/idealprojects/maphero-live-tracking-react-native.git"
+  },
+  "bugs": {
+    "url": "https://github.com/idealprojects/maphero-live-tracking-react-native/issues"
+  },
+  "keywords": [
+    "react-native",
+    "ios",
+    "android",
+    "maphero",
+    "location",
+    "tracking",
+    "background",
+    "gps"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./lib/commonjs/index.js",
+  "module": "./lib/module/index.js",
+  "types": "./lib/typescript/commonjs/index.d.ts",
+  "source": "./src/index.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/typescript/module/index.d.ts",
+        "default": "./lib/module/index.js"
+      },
+      "require": {
+        "types": "./lib/typescript/commonjs/index.d.ts",
+        "default": "./lib/commonjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android/build.gradle",
+    "android/src",
+    "ios",
+    "*.podspec",
+    "CHANGELOG.md",
+    "!**/__tests__",
+    "!**/.*"
+  ],
+  "workspaces": [
+    "example"
+  ],
+  "packageManager": "yarn@4.1.0",
+  "scripts": {
+    "build": "bob build",
+    "lint": "yarn lint:tsc && yarn lint:eslint",
+    "lint:tsc": "tsc --noEmit && tsc --noEmit --project example",
+    "lint:eslint": "eslint . --max-warnings 0",
+    "test": "jest",
+    "prepack": "bob build"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.74.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@react-native/babel-preset": "0.80.2",
+    "@react-native/eslint-config": "0.80.2",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^19.1.0",
+    "eslint": "^8.57.1",
+    "jest": "^29.7.0",
+    "prettier": "^2.8.8",
+    "react": "19.1.0",
+    "react-native": "0.80.2",
+    "react-native-builder-bob": "^0.32.0",
+    "typescript": "5.5.3"
+  },
+  "codegenConfig": {
+    "name": "RNMapHeroLiveTrackingSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "io.maphero.livetracking.reactnative"
+    }
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "commonjs",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "esm": true,
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "jest": {
+    "preset": "react-native",
+    "modulePathIgnorePatterns": [
+      "<rootDir>/example",
+      "<rootDir>/lib"
+    ]
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all"
+  },
+  "eslintConfig": {
+    "root": true,
+    "extends": "@react-native",
+    "ignorePatterns": [
+      "lib",
+      "node_modules",
+      "build",
+      "Pods",
+      "vendor"
+    ]
+  }
+}

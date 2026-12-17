@@ -1,0 +1,191 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios13.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name MapHeroLiveTracking -module-alias Module___MapHeroLiveTracking=MapHeroLiveTracking -module-alias Module____StringProcessing=_StringProcessing -module-alias Module____SwiftConcurrencyShims=_SwiftConcurrencyShims -module-alias Module____Concurrency=_Concurrency -module-alias Module___CoreLocation=CoreLocation -module-alias Module___UIKit=UIKit -module-alias Module___log=log -module-alias Module___os=os -module-alias Module___Network=Network -module-alias Module___SQLite3=SQLite3
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import Module___CoreLocation
+import Foundation
+import Module___Network
+import Module___SQLite3
+import Swift
+import Module___UIKit
+import Module____Concurrency
+import Module____StringProcessing
+import Module____SwiftConcurrencyShims
+import Module___os.log
+import Module___os
+@objc(MHLTBridge) final public class LiveTrackingBridge : ObjectiveC.NSObject, Module___MapHeroLiveTracking.LiveTrackingListener {
+  @objc public init(onEvent: @escaping ([Swift.String : Any]) -> Swift.Void)
+  @objc final public func attach()
+  @objc final public func detach()
+  @objc final public func configure(_ map: [Swift.String : Any], clientName: Swift.String) throws
+  @objc final public func startTracking() throws
+  @objc final public func stopTracking()
+  @objc final public var isTracking: Swift.Bool {
+    @objc get
+  }
+  @objc final public var trackingStatus: Swift.String {
+    @objc get
+  }
+  @objc final public func updateUserId(_ userId: Swift.String) throws
+  @objc final public func updateInterval(_ seconds: Swift.Double) throws
+  @objc final public var permissionStatus: Swift.String {
+    @objc get
+  }
+  @objc final public var pendingLocationCount: Swift.Int {
+    @objc get
+  }
+  @objc final public func setLoggingEnabled(_ enabled: Swift.Bool)
+  @objc final public func requestPermissions(includeBackground: Swift.Bool, completion: @escaping (Swift.String) -> Swift.Void)
+  @Module____Concurrency.MainActor final public func liveTracking(didUpdate location: Module___MapHeroLiveTracking.TrackedLocation)
+  @Module____Concurrency.MainActor final public func liveTracking(didChange status: Module___MapHeroLiveTracking.TrackingStatus)
+  @Module____Concurrency.MainActor final public func liveTracking(didFailWith error: Module___MapHeroLiveTracking.LiveTrackingError)
+  @objc deinit
+}
+public struct LiveTrackingConfig : Swift.CustomStringConvertible, Swift.Sendable {
+  public static let defaultAPIBaseURL: Foundation.URL
+  public var publishableKey: Swift.String
+  public var userId: Swift.String
+  public var timeIntervalSeconds: Swift.Double
+  public var desiredAccuracy: Module___MapHeroLiveTracking.DesiredAccuracy
+  public var distanceFilterMeters: Swift.Double
+  public var maxQueuedLocations: Swift.Int
+  public var sessionId: Swift.String?
+  public var metadata: [Swift.String : Swift.String]
+  public var apiBaseURL: Foundation.URL
+  public init(publishableKey: Swift.String, userId: Swift.String, timeIntervalSeconds: Swift.Double)
+  public var description: Swift.String {
+    get
+  }
+}
+public struct LiveTrackingError : Foundation.LocalizedError, Swift.CustomStringConvertible, Swift.Sendable {
+  public enum Code : Swift.String, Swift.CaseIterable, Swift.Sendable {
+    case notConfigured
+    case invalidPublishableKey
+    case invalidUserId
+    case invalidInterval
+    case invalidConfiguration
+    case permissionDenied
+    case backgroundPermissionDenied
+    case locationServicesDisabled
+    case backgroundStartNotAllowed
+    case authenticationFailed
+    case networkUnavailable
+    case apiError
+    case internalError
+    public init?(rawValue: Swift.String)
+    public typealias AllCases = [Module___MapHeroLiveTracking.LiveTrackingError.Code]
+    public typealias RawValue = Swift.String
+    nonisolated public static var allCases: [Module___MapHeroLiveTracking.LiveTrackingError.Code] {
+      get
+    }
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public let code: Module___MapHeroLiveTracking.LiveTrackingError.Code
+  public let message: Swift.String
+  public let httpStatus: Swift.Int?
+  public var errorDescription: Swift.String? {
+    get
+  }
+  public var description: Swift.String {
+    get
+  }
+}
+public protocol LiveTrackingListener : AnyObject {
+  @Module____Concurrency.MainActor func liveTracking(didUpdate location: Module___MapHeroLiveTracking.TrackedLocation)
+  @Module____Concurrency.MainActor func liveTracking(didChange status: Module___MapHeroLiveTracking.TrackingStatus)
+  @Module____Concurrency.MainActor func liveTracking(didFailWith error: Module___MapHeroLiveTracking.LiveTrackingError)
+}
+extension Module___MapHeroLiveTracking.LiveTrackingListener {
+  @Module____Concurrency.MainActor public func liveTracking(didUpdate location: Module___MapHeroLiveTracking.TrackedLocation)
+  @Module____Concurrency.MainActor public func liveTracking(didChange status: Module___MapHeroLiveTracking.TrackingStatus)
+  @Module____Concurrency.MainActor public func liveTracking(didFailWith error: Module___MapHeroLiveTracking.LiveTrackingError)
+}
+@_hasMissingDesignatedInitializers final public class MapHeroLiveTracking : @unchecked Swift.Sendable {
+  public static let shared: Module___MapHeroLiveTracking.MapHeroLiveTracking
+  final public func configure(_ config: Module___MapHeroLiveTracking.LiveTrackingConfig) throws
+  final public func startTracking() throws
+  final public func stopTracking()
+  final public var isTracking: Swift.Bool {
+    get
+  }
+  final public func getTrackingStatus() -> Module___MapHeroLiveTracking.TrackingStatus
+  final public func updateUserId(_ userId: Swift.String) throws
+  final public func updateInterval(_ timeIntervalSeconds: Swift.Double) throws
+  final public func getPermissionStatus() -> Module___MapHeroLiveTracking.PermissionStatus
+  final public func requestPermissions(includeBackground: Swift.Bool = false, completion: @escaping (Module___MapHeroLiveTracking.PermissionStatus) -> Swift.Void = { _ in })
+  final public func addListener(_ listener: any Module___MapHeroLiveTracking.LiveTrackingListener)
+  final public func removeListener(_ listener: any Module___MapHeroLiveTracking.LiveTrackingListener)
+  final public func getPendingLocationCount() -> Swift.Int
+  final public var isLoggingEnabled: Swift.Bool {
+    get
+    set
+  }
+  @objc deinit
+}
+public enum TrackingStatus : Swift.String, Swift.Sendable {
+  case idle
+  case starting
+  case tracking
+  case temporarilyUnavailable
+  case stopped
+  case error
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum PermissionStatus : Swift.String, Swift.Sendable {
+  case notDetermined
+  case foreground
+  case background
+  case denied
+  case restricted
+  case locationServicesDisabled
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum DesiredAccuracy : Swift.String, Swift.Sendable {
+  case high
+  case balanced
+  case lowPower
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct TrackedLocation : Swift.CustomStringConvertible, Swift.Sendable {
+  public let id: Swift.String
+  public let latitude: Swift.Double
+  public let longitude: Swift.Double
+  public let timestamp: Foundation.Date
+  public let accuracy: Swift.Double?
+  public let altitude: Swift.Double?
+  public let verticalAccuracy: Swift.Double?
+  public let speed: Swift.Double?
+  public let speedAccuracy: Swift.Double?
+  public let heading: Swift.Double?
+  public let headingAccuracy: Swift.Double?
+  public let isMocked: Swift.Bool?
+  public var description: Swift.String {
+    get
+  }
+}
+extension Module___MapHeroLiveTracking.LiveTrackingError.Code : Swift.Equatable {}
+extension Module___MapHeroLiveTracking.LiveTrackingError.Code : Swift.Hashable {}
+extension Module___MapHeroLiveTracking.LiveTrackingError.Code : Swift.RawRepresentable {}
+extension Module___MapHeroLiveTracking.TrackingStatus : Swift.Equatable {}
+extension Module___MapHeroLiveTracking.TrackingStatus : Swift.Hashable {}
+extension Module___MapHeroLiveTracking.TrackingStatus : Swift.RawRepresentable {}
+extension Module___MapHeroLiveTracking.PermissionStatus : Swift.Equatable {}
+extension Module___MapHeroLiveTracking.PermissionStatus : Swift.Hashable {}
+extension Module___MapHeroLiveTracking.PermissionStatus : Swift.RawRepresentable {}
+extension Module___MapHeroLiveTracking.DesiredAccuracy : Swift.Equatable {}
+extension Module___MapHeroLiveTracking.DesiredAccuracy : Swift.Hashable {}
+extension Module___MapHeroLiveTracking.DesiredAccuracy : Swift.RawRepresentable {}

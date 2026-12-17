@@ -1,0 +1,25 @@
+.DS_Store
+.env*
+.yarn/
+*.log
+*.tgz
+node_modules/
+lib/
+coverage/
+
+# Android
+.gradle/
+.idea/
+.cxx/
+.kotlin/
+build/
+local.properties
+*.iml
+
+# iOS
+Pods/
+DerivedData/
+xcuserdata/
+*.xcworkspace/
+!*.xcodeproj/project.xcworkspace/
+vendor/

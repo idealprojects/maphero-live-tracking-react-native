@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig",
+  "compilerOptions": {
+    "rootDir": "..",
+    "paths": { "@mapngin/maphero-live-tracking": ["../src/index"] }
+  },
+  "include": ["*.tsx", "*.ts"],
+  "exclude": ["node_modules"]
+}
