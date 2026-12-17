@@ -18,7 +18,7 @@ React Native 0.80.2, the release build of the example, against the mock server:
 | 6 | The reopened app shows the session that is still active | Pass | Pass | Pass | Pass |
 | 7 | Stop | Pass | Pass | Not repeated | Pass |
 
-The packed npm file was also installed into new apps and built for Android, on
-React Native 0.74.6 (both architectures) and 0.89.1 (which has only the New Architecture).
+The packed npm file was also installed into new apps and built on
+React Native 0.74.6 (Android only, both architectures) and 0.89.1 (Android and iOS, New Architecture).
 
 Not tested for 1.0.0: physical devices.
